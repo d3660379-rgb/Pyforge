@@ -40,7 +40,3 @@ Tip for Web Hosting: To access your local website from other devices on the same
 PyForge is currently in active demo development with all core features unlocked and free to use. Future updates include PyForge Lite—an ultra-compact build tailored for low-storage devices.
 Found a bug or have a feature request? Feel free to open an issue in the Issues tab.
 
-📄 License & Attribution
-
-This project's source code is licensed under the Apache License 2.0 (see the LICENSE file for details).
-The PyForge name, logo, and original builds belong to the repository author. If you fork or redistribute modified versions, clear attribution and a link to the original repository are required.
