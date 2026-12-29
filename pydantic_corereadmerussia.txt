@@ -1,45 +1,33 @@
-# aiogram 3 в PyForge
+# Установка aiogram 3 в PyForge (без Termux)
+
+Теперь установить актуальный aiogram 3 можно напрямую в терминале PyForge всего в две команды — скачивать файлы вручную и настраивать Termux больше не нужно.
 
 ## Требования
-- Android 13 или новее
-- Телефон arm64
-- PyForge с Python 3.14
-- Termux
+* Android 13 или новее (архитектура `arm64`)
+* Установленный PyForge с Python 3.14
+* Доступ в интернет
 
-## 1. Скачайте файл
-В разделе [Releases](https://github.com/d3660379-rgb/Pyforge/releases) скачайте:
-`pydantic_core-2.50.5-cp314-cp314-android_33_arm64_v8a.whl`
+## Инструкция по установке
+Откройте вкладку **«Код» → «Терминал»** в PyForge и выполните по очереди две команды:
 
-Не переименовывайте файл.
+**1. Установите собранный пакет `pydantic-core` для Android:**
+```bash
+pip install https://github.com/d3660379-rgb/Pyforge/releases/download/pydantic-core-2.50.5/pydantic_core-2.50.5-cp314-cp314-android_33_arm64_v8a.whl
+```
 
-## 2. Termux: передайте файл
-```
-termux-setup-storage
-pkg install python
-mkdir -p ~/wheels
-cp ~/storage/downloads/pydantic_core-*.whl ~/wheels/
-termux-wake-lock
-python -m http.server 8000 --bind 127.0.0.1 -d ~/wheels
-```
-Разрешите доступ к файлам и не закрывайте Termux.
-
-## 3. PyForge: установите
-В терминале выполните по очереди:
-```
-pip install http://127.0.0.1:8000/pydantic_core-2.50.5-cp314-cp314-android_33_arm64_v8a.whl
-```
-```
+**2. Установите `aiogram` и совместимую версию `pydantic`:**
+```bash
 pip install aiogram pydantic==2.14.4
 ```
-Проверка:
-```
+
+## Проверка работы
+Выполните в терминале:
+```bash
 python -c "import aiogram; print(aiogram.__version__)"
 ```
-Версия 3.x означает, что всё готово.
-В Termux нажмите Ctrl+C и выполните `termux-wake-unlock`.
+Если в консоли вывелась версия `3.x.x` — всё готово к запуску ботов.
 
 ## Важно
-- Не обновляйте `pydantic` отдельно.
-- После удаления PyForge установку нужно повторить.
-- Не публикуйте токен бота.
-- `pydantic-core` собран из исходников в Termux, это не официальная сборка pydantic (лицензия MIT).
+* Не обновляйте `pydantic` отдельно, чтобы не нарушить совместимость с собранным `pydantic-core`.
+* При переустановке или удалении PyForge команды нужно выполнить заново.
+* `pydantic-core` скомпилирован из исходников под Android (`arm64`, Python 3.14) и распространяется под лицензией MIT.
