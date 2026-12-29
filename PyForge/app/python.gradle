@@ -1,0 +1,145 @@
+// Downloads the official CPython Android package, builds the launcher and packs the stdlib.
+// Runs automatically before every build; results are cached in .python-cache and app/build.
+import groovy.json.JsonSlurper
+import java.security.MessageDigest
+
+def pyVersion = providers.gradleProperty('pythonVersion').get()
+def pySha = providers.gradleProperty('pythonSha256').getOrElse('').trim()
+def pyShort = pyVersion.tokenize('.').take(2).join('.')
+def cacheDir = rootProject.file('.python-cache')
+def outDir = layout.buildDirectory.dir('generated/pyforge').get().asFile
+def archive = new File(cacheDir, "python-${pyVersion}-aarch64-linux-android.tar.gz")
+def manualBinary = file('src/main/jniLibs/arm64-v8a/libpython3.so')
+
+// exit 132 guard: a launcher linked as a shared library has no PT_INTERP and dies with SIGILL.
+def requireExecutable = { File binary ->
+    def data = java.nio.ByteBuffer.wrap(binary.bytes).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+    int table = (int) data.getLong(32)
+    int size = data.getShort(54)
+    int count = data.getShort(56)
+    if (!(0..<count).any { data.getInt(table + it * size) == 3 }) {
+        throw new GradleException("${binary} is a shared library, not an executable (no PT_INTERP)")
+    }
+}
+
+def fetch = { String url, File target ->
+    if (target.exists()) return
+    target.parentFile.mkdirs()
+    logger.lifecycle("PyForge: downloading ${url}")
+    def part = new File(target.path + '.part')
+    def connection = new URL(url).openConnection()
+    connection.connectTimeout = 30000
+    connection.readTimeout = 120000
+    connection.inputStream.withStream { input -> part.withOutputStream { it << input } }
+    if (!part.renameTo(target)) throw new GradleException("Cannot write ${target}")
+}
+
+// Latest pure-Python wheel from PyPI, verified against the checksum PyPI publishes.
+def wheel = { String name ->
+    def found = cacheDir.listFiles()?.find { it.name.startsWith("${name}-") && it.name.endsWith('.whl') }
+    if (found) return found
+    def meta = new JsonSlurper().parse(new URL("https://pypi.org/pypi/${name}/json"))
+    def entry = meta.urls.find { it.filename.endsWith('py3-none-any.whl') }
+    def target = new File(cacheDir, entry.filename)
+    fetch(entry.url, target)
+    def digest = MessageDigest.getInstance('SHA-256').digest(target.bytes).encodeHex().toString()
+    if (digest != entry.digests.sha256) {
+        target.delete()
+        throw new GradleException("Checksum mismatch for ${entry.filename}")
+    }
+    return target
+}
+
+tasks.register('preparePython') {
+    inputs.property('version', pyVersion)
+    inputs.dir('src/python')
+    inputs.file('src/main/cpp/launcher.c')
+    inputs.file('python.gradle')
+    inputs.files(manualBinary)
+    outputs.dir(outDir)
+
+    doLast {
+        delete outDir
+        def jni = new File(outDir, 'jniLibs/arm64-v8a')
+        def assets = new File(outDir, 'assets')
+        jni.mkdirs()
+        assets.mkdirs()
+
+        fetch("https://www.python.org/ftp/python/${pyVersion}/${archive.name}", archive)
+        if (pySha) {
+            def actual = MessageDigest.getInstance('SHA-256').digest(archive.bytes).encodeHex().toString()
+            if (!actual.equalsIgnoreCase(pySha)) {
+                throw new GradleException("SHA-256 mismatch for ${archive.name}: ${actual}")
+            }
+        }
+        def unpacked = new File(temporaryDir, 'python')
+        delete unpacked
+        copy {
+            from tarTree(resources.gzip(archive))
+            into unpacked
+        }
+        def prefix = new File(unpacked, 'prefix')
+        def lib = new File(prefix, 'lib')
+        if (!new File(lib, "libpython${pyShort}.so").exists()) {
+            throw new GradleException("Unexpected archive layout: libpython${pyShort}.so not found in ${lib}")
+        }
+
+        // libpython3.so from the package is the stable-ABI shim; our launcher takes that name in jniLibs.
+        copy {
+            from lib
+            include '*.so'
+            exclude 'libpython3.so'
+            into jni
+        }
+
+        if (!manualBinary.exists()) {
+            def ndk = androidComponents.sdkComponents.ndkDirectory.get().asFile
+            def os = System.getProperty('os.name').toLowerCase()
+            def host = os.contains('win') ? 'windows-x86_64' : os.contains('mac') ? 'darwin-x86_64' : 'linux-x86_64'
+            def clang = new File(ndk, "toolchains/llvm/prebuilt/${host}/bin/clang${os.contains('win') ? '.exe' : ''}")
+            if (!clang.exists()) {
+                throw new GradleException("NDK ${android.ndkVersion} is required: install it in SDK Manager > SDK Tools")
+            }
+            def command = [clang.path, '--target=aarch64-linux-android26', '-O2', '-fPIE', '-pie',
+                           "-I${new File(prefix, "include/python${pyShort}").path}".toString(),
+                           file('src/main/cpp/launcher.c').path,
+                           "-L${lib.path}".toString(), "-lpython${pyShort}".toString(),
+                           '-Wl,-z,max-page-size=16384',
+                           '-o', new File(jni, 'libpython3.so').path]
+            def process = new ProcessBuilder(command).redirectErrorStream(true).start()
+            def output = process.inputStream.text
+            if (process.waitFor() != 0) throw new GradleException("Launcher build failed:\n${output}")
+        }
+
+        requireExecutable(manualBinary.exists() ? manualBinary : new File(jni, 'libpython3.so'))
+
+        def pip = wheel('pip')
+        def certifi = wheel('certifi')
+        def bundle = new File(assets, 'python.zip')
+        ant.zip(destfile: bundle) {
+            zipfileset(dir: new File(lib, "python${pyShort}"), prefix: "lib/python${pyShort}",
+                    excludes: 'test/**,**/__pycache__/**,idlelib/**,tkinter/**,turtledemo/**,site-packages/**')
+            zipfileset(src: pip, prefix: "lib/python${pyShort}/site-packages")
+            zipfileset(src: certifi, prefix: "lib/python${pyShort}/site-packages")
+            zipfileset(dir: file('src/python'), prefix: "lib/python${pyShort}/site-packages", includes: '*.py')
+            zipfileset(file: new File(lib, 'libpython3.so'), fullpath: 'lib/libpython3.so')
+        }
+        def extracted = new File(temporaryDir, 'certifi')
+        delete extracted
+        copy {
+            from zipTree(certifi)
+            include 'certifi/cacert.pem'
+            into extracted
+        }
+        ant.zip(destfile: bundle, update: true) {
+            zipfileset(file: new File(extracted, 'certifi/cacert.pem'), fullpath: 'etc/cacert.pem')
+        }
+        // Changes whenever the bundle changes, so the app knows when to unpack again.
+        new File(assets, 'python.stamp').text =
+                MessageDigest.getInstance('SHA-256').digest(bundle.bytes).encodeHex().toString()
+    }
+}
+
+android.sourceSets.main.jniLibs.srcDir(new File(outDir, 'jniLibs'))
+android.sourceSets.main.assets.srcDir(new File(outDir, 'assets'))
+tasks.named('preBuild') { dependsOn 'preparePython' }

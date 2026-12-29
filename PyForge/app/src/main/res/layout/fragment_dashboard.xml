@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp">
+<com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="14dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+<com.pyforge.app.widget.GaugeView android:layout_width="96dp" android:layout_height="96dp" android:id="@+id/cpu" />
+<com.pyforge.app.widget.GaugeView android:layout_width="96dp" android:layout_height="96dp" android:id="@+id/ram" />
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="10dp" android:id="@+id/telemetry" style="@style/Forge.Mono" />
+</LinearLayout>
+<com.google.android.material.materialswitch.MaterialSwitch android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/server_switch" android:text="@string/server_mode" android:textColor="@color/forge_text" android:minHeight="48dp" />
+</LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+<com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/run_many" android:text="@string/run_many" style="@style/Forge.Outlined" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:id="@+id/hints">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/hints" style="@style/Forge.Body" />
+<com.google.android.material.button.MaterialButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/quick_template" android:text="@string/quick_template" style="@style/Forge.Outlined" />
+</LinearLayout>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:paddingTop="24dp" android:id="@+id/empty" android:text="@string/empty_dashboard" style="@style/Forge.Body" />
+<androidx.recyclerview.widget.RecyclerView android:layout_width="match_parent" android:layout_height="0dp" android:id="@+id/instances" android:layout_weight="1" />
+</LinearLayout>

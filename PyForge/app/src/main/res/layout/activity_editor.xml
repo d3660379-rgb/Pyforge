@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:id="@+id/root">
+<com.google.android.material.tabs.TabLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tabs" android:background="@color/forge_surface" app:tabMode="scrollable" app:tabTextColor="@color/forge_muted" app:tabSelectedTextColor="@color/forge_orange" app:tabIndicatorColor="@color/forge_orange" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="8dp" android:paddingEnd="8dp">
+<com.google.android.material.button.MaterialButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/save" android:text="@string/save" style="@style/Forge.Chip" />
+<com.google.android.material.button.MaterialButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/close" android:text="@string/close_tab" style="@style/Forge.Chip" />
+<Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+<com.google.android.material.button.MaterialButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/run" android:text="@string/run" style="@style/Forge.Primary" />
+</LinearLayout>
+<!-- Sideways swipes belong to this scroller: EditText alone would move the cursor instead. -->
+<HorizontalScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+<EditText android:layout_width="wrap_content" android:layout_height="match_parent" android:id="@+id/code" android:saveEnabled="false" android:gravity="top|start" android:fontFamily="monospace" android:textSize="14sp" android:textColor="@color/forge_text" android:background="@color/forge_bg" android:padding="10dp" android:importantForAutofill="no" android:inputType="textMultiLine|textNoSuggestions" android:scrollbars="vertical|horizontal" />
+</HorizontalScrollView>
+<HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none">
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:id="@+id/symbols" />
+</HorizontalScrollView>
+</LinearLayout>

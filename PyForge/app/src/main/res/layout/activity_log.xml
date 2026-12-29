@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:id="@+id/root" android:padding="12dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:id="@+id/title" style="@style/Forge.Title" />
+<com.google.android.material.button.MaterialButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/clear" android:text="@string/clear" style="@style/Forge.Chip" />
+</LinearLayout>
+<ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:id="@+id/scroll" android:layout_weight="1" android:background="@drawable/bg_panel" android:padding="8dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textIsSelectable="true" android:id="@+id/output" style="@style/Forge.Mono" />
+</ScrollView>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="8dp">
+<EditText android:layout_width="0dp" android:layout_height="48dp" android:id="@+id/input" android:hint="stdin" android:singleLine="true" android:fontFamily="monospace" android:textSize="14sp" android:textColor="@color/forge_text" android:textColorHint="@color/forge_muted" android:importantForAutofill="no" android:paddingStart="10dp" android:paddingEnd="10dp" android:background="@drawable/bg_panel" android:layout_weight="1" android:inputType="textNoSuggestions" />
+<com.google.android.material.button.MaterialButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:contentDescription="@string/run" android:id="@+id/send" android:text="▶" style="@style/Forge.Primary" />
+</LinearLayout>
+</LinearLayout>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_dashboard">Процессы</string>
+    <string name="tab_server">24/7</string>
+    <string name="tab_web">Веб</string>
+    <string name="tab_workspace">Код</string>
+    <string name="q_experience">Какой ваш опыт в Python?</string>
+    <string name="q_goal">Что планируете запускать чаще всего?</string>
+    <string name="q_guard">Активировать умную защиту сервера?</string>
+    <string name="step">Шаг %1$d из 3</string>
+    <string name="next">Далее</string>
+    <string name="start_forging">Начать ковать</string>
+    <string name="welcome">Поздравляем! Вы получили доступ к приложению без рекламы и практически без ограничений! 90% возможностей доступно с бесплатным тарифом!</string>
+    <string name="server_mode">Режим «Сервер 24/7»</string>
+    <string name="server_explain">Скрипты работают при выключенном экране: уведомление в шторке, удержание CPU и Wi-Fi.</string>
+    <string name="server_on">Сервер работает · скриптов: %1$d</string>
+    <string name="server_off">Сервер выключен · скриптов: %1$d</string>
+    <string name="battery_level">Заряд: %1$d%%</string>
+    <string name="guard_explain">Если заряд ниже 5% и зарядка не подключена, все скрипты корректно останавливаются, служба выключается, WakeLock освобождается.</string>
+    <string name="background_title">Работа в фоне</string>
+    <string name="background_explain">Исключите PyForge из оптимизации батареи. На Xiaomi, Huawei, Samsung также разрешите автозапуск в настройках системы.</string>
+    <string name="exempt_request">Отключить оптимизацию батареи</string>
+    <string name="exempt_done">Оптимизация уже отключена</string>
+    <string name="stop_all">Остановить всё</string>
+    <string name="channel_server">Сервер</string>
+    <string name="channel_guard">Battery Guard</string>
+    <string name="notification_server">Сервер PyForge работает</string>
+    <string name="notification_active">Активных скриптов: %1$d</string>
+    <string name="guard_title">Battery Guard: сервер остановлен</string>
+    <string name="guard_text">Заряд ниже 5%. Скрипты остановлены, чтобы сохранить данные. Подключите зарядку.</string>
+    <string name="hints">Подсказка: создайте проект из шаблона, нажмите «Запуск» в редакторе и следите за ним здесь.</string>
+    <string name="quick_template">Создать стартовый проект</string>
+    <string name="empty_dashboard">Процессов пока нет. Откройте файл на вкладке «Код» и запустите.</string>
+    <string name="active_count">Активно: %1$d</string>
+    <string name="start">Старт</string>
+    <string name="stop">Стоп</string>
+    <string name="restart">Рестарт</string>
+    <string name="auto_restart">Автоперезапуск при падении</string>
+    <string name="open_port">Открыть localhost:%1$d</string>
+    <string name="remove">Удалить</string>
+    <string name="remove_card">Остановить и убрать %1$s из списка?</string>
+    <string name="web_title">Локальные серверы</string>
+    <string name="web_empty">Сервер пока не обнаружен. Запустите веб-проект.</string>
+    <string name="custom_port">Открыть любой порт</string>
+    <string name="open">Открыть</string>
+    <string name="bad_port">Порт 1–65535</string>
+    <string name="lan_hint">Адрес в Wi-Fi: %1$s. Другие устройства подключатся, только если скрипт слушает 0.0.0.0.</string>
+    <string name="reload">Обновить</string>
+    <string name="browser">Браузер</string>
+    <string name="terminal">Терминал</string>
+    <string name="projects">Проекты</string>
+    <string name="command_hint">pip install …</string>
+    <string name="terminal_hint">Введите команду или нажмите кнопку ниже: pip, python, git clone, ls.</string>
+    <string name="templates_title">Шаблоны</string>
+    <string name="my_files">Мои файлы (удерживайте для удаления)</string>
+    <string name="new_file">Новый файл</string>
+    <string name="import_file">Импорт</string>
+    <string name="delete_file">Удалить %1$s?</string>
+    <string name="bad_name">Недопустимое имя файла</string>
+    <string name="file_exists">%1$s уже существует</string>
+    <string name="save">Сохранить</string>
+    <string name="saved">Сохранено</string>
+    <string name="close_tab">Закрыть</string>
+    <string name="run">▶ Запуск</string>
+    <string name="clear">Очистить</string>
+    <string-array name="experience">
+        <item>Эксперт</item>
+        <item>Профи</item>
+        <item>Опытный</item>
+        <item>Неопытный</item>
+        <item>Новичок</item>
+    </string-array>
+    <string-array name="goals">
+        <item>Telegram-боты 24/7</item>
+        <item>Локальные веб-серверы (localhost)</item>
+        <item>Скрипты и парсеры</item>
+        <item>Обучение</item>
+    </string-array>
+    <string-array name="guard_options">
+        <item>Максимальная защита: 24/7 + автостоп при заряде &lt; 5%</item>
+        <item>Базовый режим</item>
+        <item>Настроить позже</item>
+    </string-array>
+    <string-array name="states">
+        <item>Остановлен</item>
+        <item>Запуск</item>
+        <item>Работает</item>
+        <item>Остановка</item>
+        <item>Перезапуск</item>
+        <item>Упал</item>
+    </string-array>
+    <string-array name="templates">
+        <item>Telegram-бот (telebot)</item>
+        <item>Веб-сервер localhost:3000</item>
+        <item>Сайт на Flask</item>
+        <item>Парсер страницы</item>
+        <item>Привет, Python</item>
+    </string-array>
+    <string name="run_many">Запустить несколько скриптов 24/7</string>
+    <string name="run_many_start">Запустить</string>
+    <string name="run_many_empty">Пока нет файлов .py</string>
+    <string name="process_running">● Процесс идёт (%1$d с): %2$s</string>
+    <string name="process_none">Сейчас нет процессов</string>
+</resources>

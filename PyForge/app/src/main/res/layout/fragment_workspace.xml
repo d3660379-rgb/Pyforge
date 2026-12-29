@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp">
+<com.google.android.material.button.MaterialButtonToggleGroup android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tabs" app:singleSelection="true" app:selectionRequired="true" app:checkedButton="@+id/tab_terminal">
+<com.google.android.material.button.MaterialButton android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:id="@+id/tab_terminal" android:text="@string/terminal" style="@style/Forge.Toggle" />
+<com.google.android.material.button.MaterialButton android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:id="@+id/tab_projects" android:text="@string/projects" style="@style/Forge.Toggle" />
+</com.google.android.material.button.MaterialButtonToggleGroup>
+<LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:orientation="vertical" android:layout_weight="1" android:id="@+id/terminal_pane">
+<ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:id="@+id/scroll" android:layout_weight="1" android:background="@drawable/bg_panel" android:padding="8dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textIsSelectable="true" android:id="@+id/output" style="@style/Forge.Mono" />
+</ScrollView>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/terminal_status" android:maxLines="1" android:ellipsize="end" android:paddingTop="6dp" style="@style/Forge.Mono" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textColor="@color/forge_cyan" android:id="@+id/cwd" style="@style/Forge.Mono" />
+<com.google.android.material.button.MaterialButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/ctrl_c" android:text="Ctrl+C" style="@style/Forge.Chip" />
+<com.google.android.material.button.MaterialButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/kill" android:text="@string/stop" style="@style/Forge.Chip" />
+</LinearLayout>
+<HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none">
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:id="@+id/macros" />
+</HorizontalScrollView>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+<EditText android:layout_width="0dp" android:layout_height="48dp" android:id="@+id/input" android:hint="@string/command_hint" android:singleLine="true" android:fontFamily="monospace" android:textSize="14sp" android:textColor="@color/forge_text" android:textColorHint="@color/forge_muted" android:importantForAutofill="no" android:paddingStart="10dp" android:paddingEnd="10dp" android:background="@drawable/bg_panel" android:layout_weight="1" android:imeOptions="actionSend" android:inputType="textNoSuggestions" />
+<com.google.android.material.button.MaterialButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:contentDescription="@string/run" android:id="@+id/send" android:text="▶" style="@style/Forge.Primary" />
+</LinearLayout>
+</LinearLayout>
+<ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:id="@+id/projects_pane" android:visibility="gone">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/templates_title" style="@style/Forge.Title" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:id="@+id/templates" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+<com.google.android.material.button.MaterialButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/new_file" android:text="@string/new_file" style="@style/Forge.Outlined" />
+<com.google.android.material.button.MaterialButton android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:id="@+id/import_file" android:text="@string/import_file" style="@style/Forge.Outlined" />
+</LinearLayout>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/my_files" style="@style/Forge.Title" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:id="@+id/files" />
+</LinearLayout>
+</ScrollView>
+</LinearLayout>

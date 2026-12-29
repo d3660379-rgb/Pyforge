@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">PyForge</string>
+    <string name="tab_dashboard">Processes</string>
+    <string name="tab_server">24/7</string>
+    <string name="tab_web">Web</string>
+    <string name="tab_workspace">Code</string>
+    <string name="q_experience">What is your experience with Python?</string>
+    <string name="q_goal">What will you run most often?</string>
+    <string name="q_guard">Turn on smart server protection?</string>
+    <string name="step">Step %1$d of 3</string>
+    <string name="next">Next</string>
+    <string name="start_forging">Start forging</string>
+    <string name="welcome">Congratulations! You\'ve unlocked an ad-free experience with virtually no limits! 90% of features are available on the free plan!</string>
+    <string name="server_mode">Server 24/7 mode</string>
+    <string name="server_explain">Keeps scripts running with the screen off: foreground notification, CPU wake lock and Wi-Fi lock.</string>
+    <string name="server_on">Server online · scripts: %1$d</string>
+    <string name="server_off">Server off · scripts: %1$d</string>
+    <string name="battery_level">Battery: %1$d%%</string>
+    <string name="guard_explain">Below 5% without a charger all scripts are stopped gently, the service shuts down and the wake lock is released.</string>
+    <string name="background_title">Background work</string>
+    <string name="background_explain">Exclude PyForge from battery optimization. Some vendors (Xiaomi, Huawei, Samsung) also need autostart allowed in system settings.</string>
+    <string name="exempt_request">Exclude from battery optimization</string>
+    <string name="exempt_done">Already excluded</string>
+    <string name="stop_all">Stop all</string>
+    <string name="channel_server">Server</string>
+    <string name="channel_guard">Battery Guard</string>
+    <string name="notification_server">PyForge server is running</string>
+    <string name="notification_active">Active scripts: %1$d</string>
+    <string name="guard_title">Battery Guard: server stopped</string>
+    <string name="guard_text">Battery is below 5%. Scripts were stopped to protect your data. Connect a charger.</string>
+    <string name="hints">Hint: create a project from a template, tap Run in the editor, then watch it here.</string>
+    <string name="quick_template">Create a starter project</string>
+    <string name="empty_dashboard">No processes yet. Open a file on the Code tab and run it.</string>
+    <string name="active_count">Active: %1$d</string>
+    <string name="start">Start</string>
+    <string name="stop">Stop</string>
+    <string name="restart">Restart</string>
+    <string name="auto_restart">Auto-Restart on crash</string>
+    <string name="open_port">Open localhost:%1$d</string>
+    <string name="remove">Remove</string>
+    <string name="remove_card">Stop and remove %1$s from the list?</string>
+    <string name="web_title">Local servers</string>
+    <string name="web_empty">No server detected yet. Run a web project.</string>
+    <string name="custom_port">Open any port</string>
+    <string name="open">Open</string>
+    <string name="bad_port">Port 1–65535</string>
+    <string name="lan_hint">Wi-Fi address: %1$s. Other devices can connect only if the script listens on 0.0.0.0.</string>
+    <string name="reload">Reload</string>
+    <string name="browser">Browser</string>
+    <string name="terminal">Terminal</string>
+    <string name="projects">Projects</string>
+    <string name="command_hint">pip install …</string>
+    <string name="terminal_hint">Type a command or tap a button below: pip, python, git clone, ls.</string>
+    <string name="templates_title">Templates</string>
+    <string name="my_files">My files (hold to delete)</string>
+    <string name="new_file">New file</string>
+    <string name="import_file">Import</string>
+    <string name="delete_file">Delete %1$s?</string>
+    <string name="bad_name">Invalid file name</string>
+    <string name="file_exists">%1$s already exists</string>
+    <string name="save">Save</string>
+    <string name="saved">Saved</string>
+    <string name="close_tab">Close tab</string>
+    <string name="run">▶ Run</string>
+    <string name="clear">Clear</string>
+    <string-array name="experience">
+        <item>Expert</item>
+        <item>Pro</item>
+        <item>Experienced</item>
+        <item>Beginner</item>
+        <item>Newbie</item>
+    </string-array>
+    <string-array name="goals">
+        <item>Telegram bots 24/7</item>
+        <item>Local web servers (localhost)</item>
+        <item>Scripts and parsers</item>
+        <item>Learning</item>
+    </string-array>
+    <string-array name="guard_options">
+        <item>Maximum protection: 24/7 + auto-stop below 5%</item>
+        <item>Basic mode</item>
+        <item>Set up later</item>
+    </string-array>
+    <string-array name="states">
+        <item>Stopped</item>
+        <item>Starting</item>
+        <item>Running</item>
+        <item>Stopping</item>
+        <item>Restarting</item>
+        <item>Crashed</item>
+    </string-array>
+    <string-array name="templates">
+        <item>Telegram bot (telebot)</item>
+        <item>Web server localhost:3000</item>
+        <item>Flask site</item>
+        <item>Page parser</item>
+        <item>Hello, Python</item>
+    </string-array>
+    <string name="run_many">Run several scripts 24/7</string>
+    <string name="run_many_start">Start</string>
+    <string name="run_many_empty">No .py files yet</string>
+    <string name="process_running">● Process running (%1$d s): %2$s</string>
+    <string name="process_none">No processes at the moment</string>
+</resources>
